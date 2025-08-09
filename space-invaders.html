@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Invaders</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="game-info">
+            <div>
+                <div>スコア: <span id="score">0</span></div>
+                <div>ライフ: <span id="lives">3</span></div>
+            </div>
+            <div>
+                <div>撃破数: <span id="killCount">0</span></div>
+                <div>時間: <span id="gameTime">0</span>s</div>
+            </div>
+            <div class="special-gauge">
+                <div>必殺技ゲージ</div>
+                <div class="gauge-bar">
+                    <div class="gauge-fill" id="specialGauge"></div>
+                    <div class="gauge-text" id="gaugeText">0%</div>
+                </div>
+            </div>
+        </div>
+        <div class="controls">
+            矢印キー: 移動 | スペース: 発射 | Shift: 必殺技
+        </div>
+        <div class="game-over" id="gameOverScreen">
+            <h2>GAME OVER</h2>
+            <p>最終スコア: <span id="finalScore">0</span></p>
+            <button class="restart-btn" onclick="restartGame()">もう一度プレイ</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

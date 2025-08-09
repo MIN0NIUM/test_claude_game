@@ -1,0 +1,96 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Courier New', monospace;
+    color: #00ff00;
+}
+
+.game-container {
+    text-align: center;
+}
+
+#gameCanvas {
+    border: 2px solid #00ff00;
+    background-color: #000;
+}
+
+.game-info {
+    margin-top: 10px;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.special-gauge {
+    margin-top: 5px;
+}
+
+.gauge-bar {
+    width: 200px;
+    height: 15px;
+    background-color: #333;
+    border: 1px solid #00ff00;
+    margin-top: 5px;
+    position: relative;
+}
+
+.gauge-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffff00, #ff8800, #ff0000);
+    transition: width 0.3s ease;
+}
+
+.gauge-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: #fff;
+    text-shadow: 1px 1px 1px #000;
+}
+
+.controls {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #888;
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    display: none;
+}
+
+.game-over h2 {
+    color: #ff0000;
+    margin-top: 0;
+}
+
+.restart-btn {
+    background-color: #00ff00;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.restart-btn:hover {
+    background-color: #00cc00;
+}
