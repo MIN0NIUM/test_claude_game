@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shooting Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="game-info">
+            <div>
+                <div>スコア: <span id="score">0</span></div>
+                <div>残機: <span id="lives">3</span></div>
+            </div>
+            <div>
+                <div>ウェーブ: <span id="wave">1</span></div>
+                <div>時間: <span id="gameTime">00:00</span></div>
+            </div>
+            <div class="health-gauge">
+                <div>体力</div>
+                <div class="gauge-bar">
+                    <div class="gauge-fill" id="healthGauge"></div>
+                    <div class="gauge-text" id="healthText">100/100</div>
+                </div>
+            </div>
+        </div>
+        <div class="controls">
+            矢印キー: 移動 | スペース: 発射 | 4ウェーブごとにボス戦
+        </div>
+        <div class="back-button">
+            <button onclick="window.location.href='../../index.html'">ゲーム選択に戻る</button>
+        </div>
+        <div class="game-over" id="gameOverScreen">
+            <h2>GAME OVER</h2>
+            <p>最終スコア: <span id="finalScore">0</span></p>
+            <p>到達ウェーブ: <span id="finalWave">1</span></p>
+            <button class="restart-btn" onclick="game.restart()">もう一度プレイ</button>
+        </div>
+    </div>
+
+    <script src="js/effects.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        // ゲーム初期化
+        let game;
+        
+        window.addEventListener('load', () => {
+            game = new Game();
+            game.gameLoop();
+        });
+        
+        // グローバル関数（HTMLから呼び出し用）
+        function restartGame() {
+            if (game) {
+                game.restart();
+            }
+        }
+    </script>
+</body>
+</html>

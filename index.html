@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲーム選択 - Claude Games</title>
+    <link rel="stylesheet" href="main-styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <header class="game-header">
+            <h1>🎮 Claude Games</h1>
+            <p>遊びたいゲームを選択してください</p>
+        </header>
+        
+        <div class="games-grid">
+            <div class="game-card" onclick="window.location.href='games/space-invaders/index.html'">
+                <div class="game-icon">🚀</div>
+                <h2>Space Invaders</h2>
+                <p>クラシックなシューティングゲーム</p>
+                <div class="game-features">
+                    <span class="feature">必殺技システム</span>
+                    <span class="feature">スコア機能</span>
+                </div>
+                <button class="play-button">プレイ開始</button>
+            </div>
+            
+            <div class="game-card" onclick="window.location.href='games/shooting/index.html'">
+                <div class="game-icon">🔫</div>
+                <h2>Shooting Game</h2>
+                <p>新しいシューティングゲーム</p>
+                <div class="game-features">
+                    <span class="feature">多様な敵</span>
+                    <span class="feature">パワーアップ</span>
+                </div>
+                <button class="play-button">プレイ開始</button>
+            </div>
+            
+            <div class="game-card coming-soon">
+                <div class="game-icon">⚡</div>
+                <h2>Coming Soon</h2>
+                <p>新しいゲームを開発中...</p>
+                <div class="game-features">
+                    <span class="feature">お楽しみに</span>
+                </div>
+                <button class="play-button" disabled>開発中</button>
+            </div>
+        </div>
+        
+        <footer class="game-footer">
+            <p>🤖 Created with Claude Code</p>
+            <div class="controls-info">
+                <p><strong>操作方法:</strong> 各ゲームで異なります。ゲーム画面で確認してください。</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

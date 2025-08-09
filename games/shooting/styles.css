@@ -1,0 +1,255 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #001122 0%, #003366 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Courier New', monospace;
+    color: #ffffff;
+}
+
+.game-container {
+    text-align: center;
+}
+
+#gameCanvas {
+    border: 3px solid #00aaff;
+    background: radial-gradient(circle at center, #000011 0%, #000033 100%);
+    box-shadow: 0 0 30px rgba(0, 170, 255, 0.3);
+}
+
+.game-info {
+    margin-top: 10px;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #ffffff;
+}
+
+.health-gauge {
+    margin-top: 5px;
+}
+
+.boss-container {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+}
+
+.boss-label {
+    color: #ff0066;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(255, 0, 102, 0.8);
+    animation: bossGlow 1s ease-in-out infinite alternate;
+}
+
+.boss-health-bar {
+    width: 400px;
+    height: 20px;
+    background-color: #222;
+    border: 2px solid #ff0066;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.boss-health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0066, #ff0066aa);
+    transition: width 0.3s ease;
+    border-radius: 8px;
+}
+
+.boss-health-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+    font-weight: bold;
+}
+
+.wave-complete {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px 50px;
+    border: 3px solid #00ff00;
+    border-radius: 15px;
+    color: #00ff00;
+    text-align: center;
+    z-index: 1000;
+    animation: fadeInOut 3s ease-in-out;
+}
+
+.boss-warning {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px 50px;
+    border: 3px solid #ff0066;
+    border-radius: 15px;
+    color: #ff0066;
+    text-align: center;
+    z-index: 1000;
+    animation: warningPulse 3s ease-in-out;
+}
+
+@keyframes bossGlow {
+    from {
+        text-shadow: 0 0 10px rgba(255, 0, 102, 0.8);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(255, 0, 102, 1), 0 0 30px rgba(255, 0, 102, 0.5);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    20%, 80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes warningPulse {
+    0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+        border-color: #ff0066;
+    }
+    10%, 30%, 50%, 70%, 90% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+        border-color: #ff3388;
+    }
+    20%, 40%, 60%, 80% {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(0.9);
+        border-color: #ff0066;
+    }
+}
+
+.gauge-bar {
+    width: 200px;
+    height: 15px;
+    background-color: #222;
+    border: 1px solid #00aaff;
+    margin-top: 5px;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.gauge-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #ffff00, #ff6600, #ff0000);
+    transition: width 0.3s ease;
+    border-radius: 8px;
+}
+
+.gauge-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+    font-weight: bold;
+}
+
+.controls {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+.back-button {
+    margin-top: 15px;
+}
+
+.back-button button {
+    background: linear-gradient(45deg, #0066cc, #0088ff);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+}
+
+.back-button button:hover {
+    background: linear-gradient(45deg, #0088ff, #00aaff);
+    transform: scale(1.05);
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px;
+    border: 2px solid #00aaff;
+    border-radius: 15px;
+    display: none;
+    backdrop-filter: blur(10px);
+}
+
+.game-over h2 {
+    color: #ff3333;
+    margin-top: 0;
+    font-size: 2rem;
+    text-shadow: 0 0 10px rgba(255, 51, 51, 0.5);
+}
+
+.restart-btn {
+    background: linear-gradient(45deg, #00ff00, #00cc00);
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+}
+
+.restart-btn:hover {
+    background: linear-gradient(45deg, #00cc00, #009900);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+}
